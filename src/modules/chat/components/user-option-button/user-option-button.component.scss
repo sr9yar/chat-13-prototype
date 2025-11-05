@@ -1,0 +1,23 @@
+.option-button {
+  background-color: #e3f2fd;
+  color: #1565c0;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 14px;
+  font-weight: 400;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: block;
+  width: 100%;
+  text-align: left;
+  margin-bottom: 8px;
+
+  &:hover {
+    background-color: #bbdefb;
+  }
+
+  &:active {
+    transform: scale(0.98);
+  }
+}

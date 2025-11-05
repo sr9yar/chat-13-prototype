@@ -1,0 +1,10 @@
+<textarea
+  class="chat-input"
+  [class.is-empty]="!message"
+  [(ngModel)]="message"
+  (ngModelChange)="messageChange.emit($event)"
+  [placeholder]="placeholder"
+  (keydown)="onKeyDown($event)"
+  rows="1"
+  [attr.maxlength]="65536"
+></textarea>

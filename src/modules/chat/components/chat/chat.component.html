@@ -1,0 +1,3 @@
+<div class="chat-container">
+  <app-chat-trigger-button *ngIf="!isOpen" [isOpen]="isOpen" [showDot]="(hasNew$ | async) ?? false" (toggleChat)="toggleChat()"></app-chat-trigger-button>
+  </div>

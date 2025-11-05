@@ -1,0 +1,6 @@
+<div class="error-alert" role="alert" (click)="$event.stopPropagation()" [@alertAnim]="animState" (@alertAnim.done)="onAnimDone($event)">
+  <div class="error-alert__content">
+    <span class="error-alert__text">{{ message }}</span>
+  </div>
+  <button *ngIf="closable" type="button" class="error-alert__close" aria-label="Закрыть" (click)="onClose()">✕</button>
+</div>

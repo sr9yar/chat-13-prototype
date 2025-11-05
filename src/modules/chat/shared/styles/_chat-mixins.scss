@@ -1,0 +1,50 @@
+@use './chat-variables' as *;
+
+// Base container for a message bubble
+@mixin message-bubble-base() {
+  .message-content {
+    max-width: 100%;
+    word-break: break-word;
+    white-space: pre-wrap;
+    position: relative;
+    color: $color-bubble-text;
+  }
+
+  .message-text {
+    line-height: 1.4;
+    margin-bottom: $space-xs;
+  }
+}
+
+// Time label style (use for both user/support); override $color if needed
+@mixin message-time($color: $color-text-muted) {
+  .message-time {
+    font-size: $font-size-xs;
+    line-height: 1;
+    margin-inline-start: 5px;
+    direction: ltr;
+    float: right;
+    color: $color;
+
+    .time-hidden { visibility: hidden; }
+  }
+}
+
+// Bubble variant (background and radius)
+@mixin bubble-variant($bg, $radius: $radius-md) {
+  .message-content {
+    background-color: $bg;
+    border-radius: $radius;
+  }
+}
+
+// Utility mixins for common variants
+@mixin support-bubble() {
+  @include bubble-variant($color-bubble-support-bg);
+  @include message-time($color-support-time);
+}
+
+@mixin user-bubble() {
+  @include bubble-variant($color-bubble-user-bg);
+  // Use default time color
+}

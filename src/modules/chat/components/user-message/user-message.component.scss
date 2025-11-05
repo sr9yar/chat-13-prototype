@@ -1,0 +1,16 @@
+.message-container { display:flex; gap:8px; align-items:center; margin-left:auto; max-width:80%; justify-content:flex-end; }
+.message-bubble { background: linear-gradient(135deg, #1976d2 0%, #2196f3 100%); color:white; border-radius:12px; --dot-size:12px; --dot-overlap:0px; padding:12px; font-size:14px; position:relative; cursor:default; }
+.message-bubble.clickable { cursor:pointer; }
+.message-content { max-width:100%; word-break:break-word; white-space:pre-wrap; position:relative; }
+.message-text { line-height:1.4; margin-bottom:4px; }
+.message-time { right:10px; bottom:6px; font-size:12px; color:rgba(255,255,255,.85); line-height:1; z-index:2; margin-inline-start:.1875rem; direction:ltr; float:right; margin-inline-start:5px; }
+.message-time .time-hidden { visibility:hidden; -webkit-user-select:none; -moz-user-select:none; user-select:none; line-height:1; vertical-align:middle; pointer-events:none; display:inline-flex; }
+.message-time .time-inner { pointer-events:all; inset-inline-end:0; display:flex; align-items:center; line-height:1; padding:inherit; white-space:nowrap; visibility:visible; bottom:-1px; }
+app-message-dot { position:absolute; width:var(--dot-size); height:var(--dot-size); bottom:calc(-1 * var(--dot-overlap)); right:calc(-1 * var(--dot-overlap)); z-index:1; }
+.error-icon-container { position:relative; display:flex; align-items:center; justify-content:center; order:3; align-self:center; }
+.error-icon { width:20px; height:20px; border-radius:50%; display:flex; align-items:center; justify-content:center; cursor:pointer; flex-shrink:0; position:relative; overflow:visible; }
+.error-icon svg { width:20px; height:20px; }
+.context-menu-wrapper { position:fixed; z-index:1001; animation:slideInFade .2s cubic-bezier(0.4,0,0.2,1); }
+.context-menu-wrapper.hide { animation:slideOutFade .15s cubic-bezier(0.4,0,0.2,1); }
+@keyframes slideInFade { from{opacity:0; transform:scale(0.9);} to{opacity:1; transform:scale(1);} }
+@keyframes slideOutFade { from{opacity:1; transform:scale(1);} to{opacity:0; transform:scale(0.9);} }

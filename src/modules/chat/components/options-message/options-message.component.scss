@@ -1,0 +1,15 @@
+.options-message {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.options-list {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.options-list app-user-option-button {
+  flex: 0 0 auto;
+}

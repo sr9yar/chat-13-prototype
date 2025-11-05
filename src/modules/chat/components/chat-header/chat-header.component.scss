@@ -1,0 +1,66 @@
+@use '../../shared/styles/chat-variables' as *;
+
+.chat-header {
+  display: flex;
+  align-items: center;
+  padding: $space-lg;
+  gap: 12px;
+  border-bottom: 1px solid $color-border;
+
+  .profile-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: $radius-md;
+    background-color: $color-accent-bg;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    .profile-letter {
+      color: $color-primary-hover;
+      font-size: 20px;
+      font-weight: $font-weight-semibold;
+    }
+  }
+
+  .header-info {
+    flex: 1;
+
+    .support-name {
+      font-size: $font-size-md;
+      font-weight: $font-weight-medium;
+      color: $color-text;
+      margin-bottom: 2px;
+    }
+
+    .status {
+      font-size: $font-size-sm;
+      color: $color-text-muted;
+    }
+  }
+
+  .collapse-button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: $space-xs;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: $color-text-muted;
+    transition: color $transition-fast, background-color $transition-fast;
+    border-radius: 64px;
+
+    &:hover {
+      color: $color-text;
+      background: $color-bubble-support-bg;
+      border-radius: 64px;
+    }
+
+    svg {
+      width: 20px;
+      height: 20px;
+    }
+  }
+}

@@ -1,0 +1,6 @@
+<div #containerRef class="options-message">
+  <div class="options-list">
+    <app-user-option-button *ngFor="let option of options" [label]="option" (selected)="onSelect($event)">
+    </app-user-option-button>
+  </div>
+</div>

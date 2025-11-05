@@ -1,0 +1,81 @@
+@use '../../shared/styles/chat-variables' as *;
+
+.chat-window {
+  position: fixed;
+  bottom: 104px;
+  right: $space-xl;
+  width: 380px;
+  height: 600px;
+  max-height: 80vh;
+  background-color: $color-surface;
+  border-radius: $radius-lg;
+  box-shadow: $shadow-lg;
+  display: flex;
+  flex-direction: column;
+  z-index: $z-chat-window;
+  overflow: hidden;
+}
+
+.chat-content {
+  flex: 1;
+  padding: $space-lg;
+  overflow-y: auto;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.options-container {
+  display: flex;
+  flex-direction: column;
+  margin-left: auto;
+  max-width: 280px;
+}
+
+.chat-input-area {
+  display: flex;
+  align-items: center;
+  padding: $space-md;
+  background-color: $color-surface-alt;
+  gap: $space-sm;
+  border-top: 1px solid $color-border;
+  height: 64px; /* fixed input area height */
+}
+
+// Custom scrollbar
+.chat-content::-webkit-scrollbar {
+  width: 6px;
+}
+
+.chat-content::-webkit-scrollbar-track {
+  background: $color-scrollbar-track;
+}
+
+.chat-content::-webkit-scrollbar-thumb {
+  background: $color-scrollbar-thumb;
+  border-radius: 3px;
+}
+
+.chat-content::-webkit-scrollbar-thumb:hover {
+  background: $color-scrollbar-thumb-hover;
+}
+
+/* Mobile: edge-to-edge full screen */
+@media (max-width: $bp-mobile-max) {
+  .chat-window {
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    max-height: none;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .chat-content {
+    padding: $space-md;
+  }
+}

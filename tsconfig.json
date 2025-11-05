@@ -3,17 +3,18 @@
 {
   "compileOnSave": false,
   "compilerOptions": {
+    "moduleResolution": "node",
+    "baseUrl": "src",
     "strict": true,
     "noImplicitOverride": true,
     "noPropertyAccessFromIndexSignature": true,
     "noImplicitReturns": true,
     "noFallthroughCasesInSwitch": true,
     "skipLibCheck": true,
-    "isolatedModules": true,
     "experimentalDecorators": true,
     "importHelpers": true,
-    "target": "ES2022",
-    "module": "preserve"
+    "target": "ES2018",
+    "module": "ES2020"
   },
   "angularCompilerOptions": {
     "enableI18nLegacyMessageIdFormat": false,

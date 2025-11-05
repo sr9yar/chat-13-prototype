@@ -1,0 +1,21 @@
+:host { flex-shrink: 1; }
+
+.attachment-button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #757575;
+  transition: color 0.2s, transform 0.2s ease;
+  transform-origin: center;
+  will-change: transform;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+
+  &:hover { color: #1976d2; }
+
+  svg { width: 20px; height: 20px; }
+}

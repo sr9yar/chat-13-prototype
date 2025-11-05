@@ -1,0 +1,28 @@
+<div class="chat-window" [@chatWindow]>
+  <app-chat-header (collapse)="onCollapse()"></app-chat-header>
+  
+  <div class="chat-content" #contentRef>
+    <app-date-separator [date]="currentDate"></app-date-separator>
+
+    <ng-container *ngIf="messages$ | async as msgs">
+      <ng-container *ngFor="let m of msgs; trackBy: trackById">
+        <app-support-message *ngIf="m.type === 'text' && m.role === 'support'" [msg]="m"></app-support-message>
+        <app-user-message *ngIf="m.type === 'text' && m.role === 'user'" [msg]="m" (resend)="onResend(m)" (delete)="onDelete($event)"></app-user-message>
+        <app-options-message *ngIf="m.type === 'options'" [msg]="m" (selected)="onOptionSelected($event)"></app-options-message>
+      </ng-container>
+    </ng-container>
+
+    <app-error-alert *ngIf="errorAlertMessage"
+      [message]="errorAlertMessage"
+      (closed)="onAlertClosed()">
+    </app-error-alert>
+  </div>
+
+  <div class="chat-input-area">
+    <app-attachment-button *ngIf="showAttachment"></app-attachment-button>
+    <app-chat-input [(message)]="message" (enterPressed)="onSend()"></app-chat-input>
+    <app-send-button (send)="onSend()"></app-send-button>
+  </div>
+</div>
+
+<app-chat-trigger-button class="overlay-trigger" [isOpen]="true" [showDot]="(hasNew$ | async) ?? false" (toggleChat)="onCollapse()"></app-chat-trigger-button>

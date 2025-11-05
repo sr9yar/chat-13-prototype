@@ -10,6 +10,21 @@
     "src/**/*.ts"
   ],
   "exclude": [
-    "src/**/*.spec.ts"
+    "src/**/*.spec.ts",
+    "src/app/chat/attachment-button/**",
+    "src/app/chat/chat/**",
+    "src/app/chat/chat-header/**",
+    "src/app/chat/chat-input/**",
+    "src/app/chat/chat-trigger-button/**",
+    "src/app/chat/chat-window/**",
+    "src/app/chat/context-menu/**",
+    "src/app/chat/date-separator/**",
+    "src/app/chat/error-alert/**",
+    "src/app/chat/error-icon/**",
+    "src/app/chat/message-bubble/**",
+    "src/app/chat/message-dot/**",
+    "src/app/chat/support-message/**",
+    "src/app/chat/user-message/**",
+    "src/app/chat/user-option-button/**"
   ]
 }

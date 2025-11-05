@@ -1,0 +1,9 @@
+<div class="message-container" (click)="handleContainerClick($event)">
+  <div #bubbleRef class="message-bubble" [class.with-error]="msg?.hasError" [class.clickable]="msg?.hasError" (click)="toggleMenu($event)">
+    <app-message-bubble [message]="msg.text" [time]="formattedTime" variant="user"></app-message-bubble>
+    <app-message-dot *ngIf="msg?.isRead === false" [show]="msg?.isRead === false"></app-message-dot>
+  </div>
+  <div class="error-icon-container" *ngIf="msg?.hasError">
+    <app-error-icon class="error-icon" [message]="msg?.errorMessage || ''"></app-error-icon>
+  </div>
+</div>

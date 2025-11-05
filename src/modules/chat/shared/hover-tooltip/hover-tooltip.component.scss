@@ -1,0 +1,22 @@
+@use '../styles/chat-variables' as *;
+
+.tooltip {
+  background-color: $color-text;
+  color: $color-white;
+  padding: $space-sm $space-md;
+  border-radius: $radius-md;
+  font-size: $font-size-xs;
+  max-width: 240px;
+  word-wrap: break-word;
+  box-shadow: $shadow-sm;
+  opacity: 0;
+  transform: scale(0.96);
+  transition: opacity $transition-fast cubic-bezier(0.4, 0, 0.2, 1),
+              transform $transition-fast cubic-bezier(0.4, 0, 0.2, 1);
+  pointer-events: none;
+}
+
+.tooltip.visible {
+  opacity: 1;
+  transform: scale(1);
+}
