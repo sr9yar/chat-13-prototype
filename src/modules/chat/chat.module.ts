@@ -26,8 +26,7 @@ import { MessageBubbleComponent } from './components/message-bubble/message-bubb
 import { OptionsMessageComponent } from './components/options-message/options-message.component';
 
 // Shared elements used by chat
-import { HoverTooltipComponent } from './shared/hover-tooltip/hover-tooltip.component';
-import { HoverTooltipDirective } from './shared/hover-tooltip/hover-tooltip.directive';
+import { HoverTooltipModule } from './shared/hover-tooltip/hover-tooltip.module';
 
 @NgModule({
   declarations: [
@@ -48,10 +47,8 @@ import { HoverTooltipDirective } from './shared/hover-tooltip/hover-tooltip.dire
     MessageDotComponent,
     MessageBubbleComponent,
     OptionsMessageComponent,
-    HoverTooltipComponent,
-    HoverTooltipDirective,
   ],
-  imports: [CommonModule, FormsModule, OverlayModule, PortalModule],
+  imports: [CommonModule, FormsModule, OverlayModule, PortalModule, HoverTooltipModule],
   exports: [
     // Export what AppModule templates use
     ChatComponent,

@@ -6,7 +6,7 @@ import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { OverlayModule } from '@angular/cdk/overlay';
 import { PortalModule } from '@angular/cdk/portal';
-import { ChatModule } from '../modules/chat/chat.module';
+import { HoverTooltipModule } from '../modules/chat/shared/hover-tooltip/hover-tooltip.module';
 
 import { App } from './app';
 import { AppRoutingModule } from './app-routing.module';
@@ -24,7 +24,7 @@ import { AppRoutingModule } from './app-routing.module';
     OverlayModule,
     PortalModule,
     AppRoutingModule,
-    ChatModule
+    HoverTooltipModule,
   ],
   providers: [],
   bootstrap: [App]

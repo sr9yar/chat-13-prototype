@@ -1,5 +1,7 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, Input, Output, OnDestroy, OnInit } from '@angular/core';
 import { trigger, transition, style, animate, state } from '@angular/animations';
+import { ErrorAlertService } from '../../services/error-alert.service';
+import { Subscription } from 'rxjs';
 
 @Component({
   selector: 'app-error-alert',
@@ -19,12 +21,53 @@ import { trigger, transition, style, animate, state } from '@angular/animations'
     ])
   ]
 })
-export class ErrorAlertComponent {
+export class ErrorAlertComponent implements OnInit, OnDestroy {
   @Input() message: string = '';
   @Input() closable: boolean = true;
   @Output() closed = new EventEmitter<void>();
-  animState: 'open' | 'closed' = 'open';
+  animState: 'open' | 'closed' = 'closed';
+  
+  private subscription: Subscription = new Subscription();
 
-  onClose() { if (this.closable) this.animState = 'closed'; }
-  onAnimDone(event: any) { if (event.toState === 'closed') this.closed.emit(); }
+  constructor(private errorAlertService: ErrorAlertService) {}
+
+  ngOnInit() {
+    // Subscribe to alert visibility changes
+    this.subscription.add(
+      this.errorAlertService.isAlertClosed$.subscribe(isClosed => {
+        if (isClosed) {
+          this.animState = 'closed';
+        } else {
+          this.animState = 'open';
+        }
+      })
+    );
+
+    // Subscribe to message changes
+    this.subscription.add(
+      this.errorAlertService.currentMessage$.subscribe(message => {
+        if (message) {
+          this.message = message;
+          this.animState = 'open';
+        }
+      })
+    );
+  }
+
+  ngOnDestroy() {
+    this.subscription.unsubscribe();
+  }
+
+  onClose() { 
+    if (this.closable) {
+      this.errorAlertService.closeAlert();
+      this.closed.emit();
+    }
+  }
+  
+  onAnimDone(event: any) { 
+    if (event.toState === 'closed') {
+      this.closed.emit();
+    }
+  }
 }
